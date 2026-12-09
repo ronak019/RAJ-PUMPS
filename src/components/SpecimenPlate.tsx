@@ -8,6 +8,7 @@ interface SpecimenPlateProps {
   plateCode?: string;
   aspectClass?: string;
   maxImgHeight?: string;
+  presentation?: 'specimen' | 'fullbleed' | 'artwork';
 }
 
 export function SpecimenPlate({
@@ -17,18 +18,34 @@ export function SpecimenPlate({
   plateCode,
   aspectClass = 'aspect-[4/3]',
   maxImgHeight = 'max-h-[340px]',
+  presentation = 'specimen',
 }: SpecimenPlateProps) {
   const [failed, setFailed] = useState(false);
   const [zoomed, setZoomed] = useState(false);
+
+  const isFullbleed = presentation === 'fullbleed';
+  const isArtwork = presentation === 'artwork';
 
   return (
     <>
       <figure className="group flex flex-col">
         <div
-          className={`relative ${aspectClass} w-full overflow-hidden rounded-xl border border-[#141413]/10 studio-pedestal flex items-center justify-center p-6 sm:p-8 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.65)]`}
+          className={`relative ${aspectClass} w-full overflow-hidden rounded-xl border border-[#141413]/10 ${
+            isFullbleed
+              ? 'bg-[#0E223D] flex items-center justify-center'
+              : isArtwork
+                ? 'bg-white flex items-center justify-center p-2 sm:p-3'
+                : 'studio-pedestal flex items-center justify-center p-6 sm:p-8 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.65)]'
+          }`}
         >
           {plateCode && (
-            <span className="absolute top-3.5 left-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#5C5852]">
+            <span
+              className={`absolute top-3.5 left-4 z-10 font-mono text-[10px] uppercase tracking-[0.2em] ${
+                isFullbleed || isArtwork
+                  ? 'rounded bg-[#0A1931]/80 px-2 py-0.5 text-[#FAF8F3] backdrop-blur-sm'
+                  : 'text-[#5C5852]'
+              }`}
+            >
               {plateCode}
             </span>
           )}
@@ -36,7 +53,7 @@ export function SpecimenPlate({
             type="button"
             onClick={() => !failed && setZoomed(true)}
             aria-label={`Inspect ${alt}`}
-            className="no-print absolute top-3 right-3 rounded-lg border border-[#141413]/12 bg-white/80 backdrop-blur-sm p-2 text-[#141413] opacity-75 transition-all hover:opacity-100 hover:scale-105 cursor-pointer"
+            className="no-print absolute top-3 right-3 z-10 rounded-lg border border-[#141413]/12 bg-white/85 backdrop-blur-sm p-2 text-[#141413] opacity-80 transition-all hover:opacity-100 hover:scale-105 cursor-pointer"
           >
             <Expand className="h-3.5 w-3.5" />
           </button>
@@ -47,7 +64,13 @@ export function SpecimenPlate({
               alt={alt}
               referrerPolicy="no-referrer"
               onError={() => setFailed(true)}
-              className={`${maxImgHeight} w-auto max-w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04] drop-shadow-[0_22px_28px_rgba(20,20,19,0.14)]`}
+              className={
+                isFullbleed
+                  ? 'h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]'
+                  : isArtwork
+                    ? 'h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]'
+                    : `${maxImgHeight} w-auto max-w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04] drop-shadow-[0_22px_28px_rgba(20,20,19,0.14)]`
+              }
             />
           ) : (
             <div className="flex flex-col items-center justify-center text-center p-6 border border-dashed border-[#141413]/15 rounded-lg w-full h-full">

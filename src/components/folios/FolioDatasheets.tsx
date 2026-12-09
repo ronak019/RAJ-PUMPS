@@ -20,7 +20,7 @@ export function FolioDatasheets() {
           FOLIO 04 · DOMESTIC &amp; REGENERATIVE TECHNICAL DATASHEETS
         </p>
         <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-[-0.02em] text-[#141413] mt-2">
-          BRIJ, MAXFLOW, Golden Midget &amp; Mini Marvel
+          BRIJ 05/10, MAXFLOW 075, Golden Midget &amp; Mini Marvel
         </h1>
         <p className="font-sans text-base text-[#5C5852] mt-3 max-w-3xl leading-[1.7]">
           Complete verified engineering datasheets featuring exact head-versus-output curves, motor
@@ -28,7 +28,7 @@ export function FolioDatasheets() {
         </p>
       </header>
 
-      {/* Model Switcher */}
+      {/* Model Switcher with Visual Pump Thumbnails */}
       <div
         className="no-print grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
         role="tablist"
@@ -43,23 +43,39 @@ export function FolioDatasheets() {
               role="tab"
               aria-selected={isSelected}
               onClick={() => setSelectedId(item.id)}
-              className={`text-left rounded-xl p-4 transition-all cursor-pointer border ${
+              className={`text-left rounded-xl p-4 transition-all cursor-pointer border flex items-center gap-3.5 min-h-[96px] ${
                 isSelected
                   ? 'bg-[#10356B] text-[#FAF8F3] border-[#10356B] shadow-md'
-                  : 'bg-white/75 text-[#141413] border-[#141413]/10 hover:bg-white hover:border-[#141413]/25'
+                  : 'bg-white/80 text-[#141413] border-[#141413]/10 hover:bg-white hover:border-[#141413]/25'
               }`}
             >
-              <span
-                className={`block font-mono text-[10px] tracking-[0.18em] ${
-                  isSelected ? 'text-[#E8E2D4]' : 'text-[#9C7032]'
+              <div
+                className={`h-14 w-14 shrink-0 rounded-lg p-1.5 flex items-center justify-center ${
+                  isSelected ? 'bg-white/95' : 'bg-[#FAF8F3] border border-[#141413]/8'
                 }`}
               >
-                {item.code}
-              </span>
-              <span className="block font-serif text-lg font-semibold mt-1">{item.name}</span>
-              <span className={`block text-xs mt-1 ${isSelected ? 'text-[#E8E2D4]/85' : 'text-[#5C5852]'}`}>
-                {item.subtitle}
-              </span>
+                <img
+                  src={item.image}
+                  alt=""
+                  aria-hidden="true"
+                  className="max-h-full max-w-full object-contain"
+                />
+              </div>
+              <div className="min-w-0 flex-1">
+                <span
+                  className={`block font-mono text-[10px] tracking-[0.16em] ${
+                    isSelected ? 'text-[#E5CFA0]' : 'text-[#9C7032]'
+                  }`}
+                >
+                  {item.code}
+                </span>
+                <span className="block font-serif text-lg font-semibold mt-0.5 leading-tight truncate">
+                  {item.name.split('—')[0].trim()}
+                </span>
+                <span className={`block text-xs mt-0.5 truncate ${isSelected ? 'text-[#E8E2D4]/85' : 'text-[#5C5852]'}`}>
+                  {item.subtitle}
+                </span>
+              </div>
             </button>
           );
         })}
@@ -269,7 +285,7 @@ export function FolioDatasheets() {
                   OUTLINE SCHEMATIC ENVELOPE
                 </p>
                 <h3 className="font-serif text-2xl font-semibold text-[#141413] mt-1 mb-4">
-                  MAXFLOW 05 Dimensional Reference
+                  {sheet.name} Dimensional Reference
                 </h3>
                 <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
                   {sheet.schematicDimensions.map((dim) => (

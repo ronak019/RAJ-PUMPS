@@ -20,18 +20,23 @@ import { FolioCover, FolioHeritage } from './components/folios/FolioCover';
 import { FolioIndustrial } from './components/folios/FolioIndustrial';
 import { FolioDatasheets } from './components/folios/FolioDatasheets';
 import { FolioImmersionAndRH } from './components/folios/FolioImmersionAndRH';
-import { FolioFireFighting, FolioWaterSystems } from './components/folios/FolioFireAndSystems';
+import {
+  FolioFireFighting,
+  FolioPressurePumps,
+  FolioROPlants,
+  FolioTreatmentAndFilters,
+} from './components/folios/FolioFireAndSystems';
 import { FolioIndexColophon } from './components/folios/FolioIndexColophon';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
 
-const TOP_NAV_IDS = ['cover', 'heritage', 'industrial', 'regenerative', 'systems'];
+const TOP_NAV_IDS = ['cover', 'industrial', 'pressure', 'roplants', 'treatment'];
 
 const MOBILE_APP_TABS = [
   { id: 'cover', label: 'Home', Icon: Compass },
   { id: 'industrial', label: 'Pumps', Icon: Gauge },
-  { id: 'regenerative', label: 'Curves', Icon: Activity },
-  { id: 'systems', label: 'Systems', Icon: Droplets },
+  { id: 'pressure', label: 'Boosters', Icon: Activity },
+  { id: 'treatment', label: 'Softener', Icon: Droplets },
   { id: 'index', label: 'Index', Icon: List },
 ];
 
@@ -159,8 +164,12 @@ export default function App() {
         return <FolioImmersionAndRH />;
       case 'firefighting':
         return <FolioFireFighting />;
-      case 'systems':
-        return <FolioWaterSystems />;
+      case 'pressure':
+        return <FolioPressurePumps />;
+      case 'roplants':
+        return <FolioROPlants />;
+      case 'treatment':
+        return <FolioTreatmentAndFilters />;
       case 'index':
         return <FolioIndexColophon onNavigate={navigateTo} onPrint={handlePrint} />;
       default:
@@ -175,22 +184,24 @@ export default function App() {
       {/* 3-Zone Frosted Top Header */}
       <header className="no-print sticky top-0 z-40 border-b border-[#141413]/8 bg-[#FAF8F3]/85 backdrop-blur-md">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
-          {/* Left: Brand Wordmark */}
+          {/* Left: Official Raj Pumps Brand Wordmark */}
           <button
             type="button"
             onClick={() => navigateTo('cover')}
-            className="flex items-baseline gap-2.5 text-left whitespace-nowrap cursor-pointer"
+            className="flex items-center gap-2.5 text-left whitespace-nowrap cursor-pointer"
           >
-            <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#141413]">
-              {COMPANY_INFO.brandPrimary}
-            </span>
-            <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.2em] text-[#9C7032]">
+            <img
+              src={COMPANY_INFO.logo}
+              alt="RAJ PUMPS — Simply the Best"
+              className="h-7 sm:h-8 w-auto object-contain"
+            />
+            <span className="hidden 2xl:inline font-mono text-[10px] uppercase tracking-[0.18em] text-[#9C7032]">
               EST. 1966 · JODHPUR
             </span>
           </button>
 
           {/* Center: 5 Single-Line Chapter Links with Kinetic Underline */}
-          <nav aria-label="Monograph chapters" className="hidden lg:flex items-center gap-7">
+          <nav aria-label="Monograph chapters" className="hidden lg:flex items-center gap-5 xl:gap-6">
             {TOP_NAV_IDS.map((navId) => {
               const ch = FOLIO_CHAPTERS.find((c) => c.id === navId);
               if (!ch) return null;

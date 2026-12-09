@@ -25,7 +25,7 @@ export function FolioIndexColophon({ onNavigate, onPrint }: FolioIndexColophonPr
     <section className="space-y-10">
       <header className="border-b border-[#141413]/10 pb-7">
         <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#9C7032]">
-          FOLIO 08 · MASTER DIRECTORY &amp; COLOPHON
+          FOLIO 10 · MASTER DIRECTORY &amp; COLOPHON
         </p>
         <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-[-0.02em] text-[#141413] mt-2">
           Complete Index &amp; Jodhpur Works
@@ -110,11 +110,18 @@ export function FolioIndexColophon({ onNavigate, onPrint }: FolioIndexColophonPr
       <div className="rounded-2xl bg-[#141413] text-[#FAF8F3] p-7 sm:p-12 shadow-xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-6 space-y-4">
+            <div className="inline-flex items-center rounded-xl bg-white px-3.5 py-2 shadow-sm">
+              <img
+                src={COMPANY_INFO.logo}
+                alt="RAJ PUMPS — Simply the Best"
+                className="h-8 sm:h-9 w-auto object-contain"
+              />
+            </div>
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#D4B475]">
               WORKS &amp; REGISTERED OFFICE · {COMPANY_INFO.certification}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF8F3]">
-              {COMPANY_INFO.brandPrimary} · {COMPANY_INFO.brandCorporate}
+              {COMPANY_INFO.brandCorporate}
             </h2>
             <p className="font-serif text-lg italic text-[#E8E2D4]">
               “{COMPANY_INFO.taglinePrimary}” — {COMPANY_INFO.taglineCorporate}

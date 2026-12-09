@@ -22,9 +22,9 @@ export function FolioIndustrial() {
         </p>
       </header>
 
-      {/* Modern Series Selector Strip */}
+      {/* Modern Series Selector Strip with Mini Visual Thumbnails */}
       <div
-        className="no-print grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"
+        className="no-print grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"
         role="tablist"
         aria-label="Industrial pump series"
       >
@@ -37,29 +37,45 @@ export function FolioIndustrial() {
               role="tab"
               aria-selected={isSelected}
               onClick={() => setSelectedId(series.id)}
-              className={`relative text-left rounded-xl p-4 transition-all cursor-pointer border ${
+              className={`relative text-left rounded-xl p-3.5 transition-all cursor-pointer border flex flex-col justify-between min-h-[118px] ${
                 isSelected
                   ? 'bg-[#141413] text-[#FAF8F3] border-[#141413] shadow-md'
-                  : 'bg-white/75 text-[#141413] border-[#141413]/10 hover:bg-white hover:border-[#141413]/25'
+                  : 'bg-white/80 text-[#141413] border-[#141413]/10 hover:bg-white hover:border-[#141413]/25'
               }`}
             >
-              <span
-                className={`block font-mono text-[10px] tracking-[0.18em] ${
-                  isSelected ? 'text-[#E8E2D4]' : 'text-[#9C7032]'
-                }`}
-              >
-                {series.code}
-              </span>
-              <span className="block font-serif text-base font-semibold mt-1 leading-tight">
-                {series.name.split('—')[1]?.trim() || series.name}
-              </span>
-              <span
-                className={`block font-mono text-[10px] mt-1.5 tabular-nums ${
-                  isSelected ? 'text-[#E8E2D4]/80' : 'text-[#5C5852]'
-                }`}
-              >
-                {series.delivery} · {series.head}
-              </span>
+              <div className="flex items-start justify-between gap-2">
+                <span
+                  className={`font-mono text-[10px] tracking-[0.16em] ${
+                    isSelected ? 'text-[#E5CFA0]' : 'text-[#9C7032]'
+                  }`}
+                >
+                  {series.code}
+                </span>
+                <div
+                  className={`h-9 w-9 shrink-0 rounded-lg p-1 flex items-center justify-center ${
+                    isSelected ? 'bg-white/12' : 'bg-[#FAF8F3] border border-[#141413]/8'
+                  }`}
+                >
+                  <img
+                    src={series.image}
+                    alt=""
+                    aria-hidden="true"
+                    className="max-h-full max-w-full object-contain"
+                  />
+                </div>
+              </div>
+              <div className="mt-2">
+                <span className="block font-serif text-base font-semibold leading-tight">
+                  {series.name.split('—')[1]?.trim() || series.name}
+                </span>
+                <span
+                  className={`block font-mono text-[10px] mt-1 tabular-nums ${
+                    isSelected ? 'text-[#E8E2D4]/80' : 'text-[#5C5852]'
+                  }`}
+                >
+                  {series.delivery} · {series.head}
+                </span>
+              </div>
             </button>
           );
         })}
@@ -156,7 +172,7 @@ export function FolioIndustrial() {
         </div>
       </motion.div>
 
-      {/* Comparative Overview Table across all 6 series */}
+      {/* Comparative Overview Table across all 5 industrial series */}
       <div className="rounded-2xl border border-[#141413]/10 bg-white/75 p-6 sm:p-8 folio-sheet">
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#9C7032]">
           SERIES SUMMARY MATRIX
