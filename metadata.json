@@ -1,0 +1,8 @@
+{
+  "name": "Raj Pumps — Engineering & Product Monograph",
+  "description": "Interactive product catalogue and technical engineering monograph for Raj Pumps Pvt. Ltd., Jodhpur (ISO 9001-2015 Certified).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
