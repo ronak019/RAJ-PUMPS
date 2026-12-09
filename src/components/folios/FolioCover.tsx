@@ -19,7 +19,7 @@ const QUICK_LAUNCH_CATEGORIES = [
     title: 'Industrial & Multistage',
     spec: 'Up to 300 M³/hr · > 560 M Head',
     models: 'Type RC · AOH · R 51C Pulley · In-Line · Combo',
-    image: '/assets/aistudio/Slim_Vertical_Multistage_Pump_on_White_bg_removed.png_8a7d3b2d.png',
+    image: '/assets/web/Slim_Vertical_Multistage_Pump_on_White_bg_removed.png_8a7d3b2d.webp',
   },
   {
     id: 'regenerative',
@@ -27,7 +27,7 @@ const QUICK_LAUNCH_CATEGORIES = [
     title: 'Domestic & Regenerative',
     spec: '0.5 to 1.5 HP · 6.5m Suction Lift',
     models: 'BRIJ 05/10 · MAXFLOW 075 · Golden Midget · Mini Marvel',
-    image: '/assets/pumps/maxflow_05.png',
+    image: '/assets/web/maxflow_05.webp',
   },
   {
     id: 'immersion',
@@ -35,7 +35,7 @@ const QUICK_LAUNCH_CATEGORIES = [
     title: 'Coolant Immersion & RH 37',
     spec: 'Up to 440 LPM · Up to 24 M Head',
     models: 'RPC-05 / 1 / 2 Coolant · RH 37 Centrifugal',
-    image: '/assets/aistudio/RHI_37_b75ce070.png',
+    image: '/assets/web/RHI_37_b75ce070.webp',
   },
   {
     id: 'firefighting',
@@ -43,7 +43,7 @@ const QUICK_LAUNCH_CATEGORIES = [
     title: 'Fire & Hot Water Systems',
     spec: 'Up to 410 M³/hr · 14-Part Skid',
     models: 'Vertical In-Line · Jockey · Hot Water Loop',
-    image: '/assets/aistudio/DSCN9938-removebg-preview_b0cc5ee2.png',
+    image: '/assets/web/DSCN9938-removebg-preview_b0cc5ee2.webp',
   },
   {
     id: 'pressure',
@@ -51,7 +51,7 @@ const QUICK_LAUNCH_CATEGORIES = [
     title: 'Hydro-Pneumatic Boosters',
     spec: '0.5 HP Domestic to Triplex Skid',
     models: 'HPBS BRIJ · Mini · AJM SS · Twin & Triplex',
-    image: '/assets/aistudio/hpbs_brij_1_hp_29a12c6c.png',
+    image: '/assets/web/hpbs_brij_1_hp_29a12c6c.webp',
   },
   {
     id: 'roplants',
@@ -59,7 +59,7 @@ const QUICK_LAUNCH_CATEGORIES = [
     title: 'Reverse Osmosis (RO) Plants',
     spec: 'Industrial & 500 LPH Portable RO',
     models: 'RO Skid + DG Set · Heavy Setup · 500 LPH Mobile',
-    image: '/assets/aistudio/Premium_RO_Water_Treatment_Plant_Showcase_1bb791fe.png',
+    image: '/assets/web/Premium_RO_Water_Treatment_Plant_Showcase_1bb791fe.webp',
   },
   {
     id: 'treatment',
@@ -67,7 +67,7 @@ const QUICK_LAUNCH_CATEGORIES = [
     title: 'Water Softeners & Filters',
     spec: 'Ion-Exchange & Multi-Port Media',
     models: 'Twin Softener · Rooftop Plant · General Filter',
-    image: '/assets/aistudio/Raj_Pumps_Commercial_General_Filter_bdde73f5.png',
+    image: '/assets/web/Raj_Pumps_Commercial_General_Filter_bdde73f5.webp',
   },
   {
     id: 'heritage',
@@ -75,7 +75,7 @@ const QUICK_LAUNCH_CATEGORIES = [
     title: 'Heritage, Foundry & Index',
     spec: 'Since 1966 · ISO 9001-2015',
     models: 'Jodhpur Foundry · Test Bed · Full Directory',
-    image: '/assets/aistudio/VERTICAL_MULTISTAGE_RC_SERIES_PUMP_72b407f0.png',
+    image: '/assets/web/VERTICAL_MULTISTAGE_RC_SERIES_PUMP_72b407f0.webp',
   },
 ];
 
@@ -104,12 +104,14 @@ export function FolioCover({ onNavigate }: FolioCoverProps) {
           {/* Left: Official Raj Pumps Brand Lockup, Typography & Primary Entry */}
           <div className="lg:col-span-7 space-y-6 sm:space-y-7">
             {/* Official Raj Pumps Logo Plaque + Provenance */}
-            <div className="flex flex-wrap items-center gap-4">
-              <div className="inline-flex items-center rounded-xl bg-white px-4 py-2.5 shadow-[0_10px_28px_rgba(0,0,0,0.32)] ring-1 ring-[#D4B475]/60">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-4">
+              <div className="inline-flex w-fit items-center rounded-xl bg-white px-4 py-2.5 sm:px-5 sm:py-3 shadow-[0_12px_30px_rgba(0,0,0,0.34)] ring-2 ring-white/90">
                 <img
                   src={COMPANY_INFO.logo}
                   alt="RAJ PUMPS — Simply the Best"
-                  className="h-9 sm:h-11 w-auto object-contain"
+                  fetchPriority="high"
+                  decoding="sync"
+                  className="h-10 sm:h-12 w-auto object-contain"
                 />
               </div>
               <div className="space-y-0.5">
@@ -212,8 +214,10 @@ export function FolioCover({ onNavigate }: FolioCoverProps) {
                 </svg>
 
                 <img
-                  src="/assets/aistudio/Slim_Vertical_Multistage_Pump_on_White_bg_removed.png_8a7d3b2d.png"
+                  src="/assets/web/Slim_Vertical_Multistage_Pump_on_White_bg_removed.png_8a7d3b2d.webp"
                   alt="Raj Pumps Type RC Vertical Multistage In-Line Centrifugal Pump Flagship"
+                  fetchPriority="high"
+                  decoding="async"
                   className="relative z-10 h-[92%] w-auto max-w-full object-contain drop-shadow-[0_26px_42px_rgba(0,0,0,0.65)]"
                 />
               </div>
@@ -255,6 +259,8 @@ export function FolioCover({ onNavigate }: FolioCoverProps) {
                 <img
                   src={cat.image}
                   alt={cat.title}
+                  loading="eager"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105 drop-shadow-[0_10px_14px_rgba(20,20,19,0.12)]"
                 />
@@ -390,7 +396,7 @@ export function FolioHeritage({ onNavigate }: { onNavigate: (id: string) => void
         {/* Margin Visuals & Manufacturing Scope */}
         <div className="lg:col-span-5 space-y-8">
           <SpecimenPlate
-            src="/assets/aistudio/VERTICAL_MULTISTAGE_RC_SERIES_PUMP_72b407f0.png"
+            src="/assets/web/VERTICAL_MULTISTAGE_RC_SERIES_PUMP_72b407f0.webp"
             alt="Vertical Multistage Pump Assembly with Precision-Cast Impellers & Diffusers"
             plateCode="ARCHIVE · IN-HOUSE CASTING & CNC"
             caption="Fig. 2.1 — Vertical Multistage In-Line Centrifugal Pump paired with precision-cast Stainless Steel impellers, diffusers & CNC-machined seal components produced at our Jodhpur foundry."

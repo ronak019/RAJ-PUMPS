@@ -183,18 +183,22 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#141413]">
       {/* 3-Zone Frosted Top Header */}
       <header className="no-print sticky top-0 z-40 border-b border-[#141413]/8 bg-[#FAF8F3]/85 backdrop-blur-md">
-        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
-          {/* Left: Official Raj Pumps Brand Wordmark */}
+        <div className="mx-auto max-w-[1380px] px-3 sm:px-6 lg:px-8 h-15 flex items-center justify-between gap-2 sm:gap-4">
+          {/* Left: Official Raj Pumps Brand Wordmark on Crisp White Plaque */}
           <button
             type="button"
             onClick={() => navigateTo('cover')}
-            className="flex items-center gap-2.5 text-left whitespace-nowrap cursor-pointer"
+            className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <img
-              src={COMPANY_INFO.logo}
-              alt="RAJ PUMPS — Simply the Best"
-              className="h-7 sm:h-8 w-auto object-contain"
-            />
+            <span className="inline-flex items-center rounded-lg bg-white px-2.5 py-1 border border-[#141413]/12 shadow-sm">
+              <img
+                src={COMPANY_INFO.logo}
+                alt="RAJ PUMPS — Simply the Best"
+                fetchPriority="high"
+                decoding="sync"
+                className="h-7 sm:h-8 w-auto object-contain"
+              />
+            </span>
             <span className="hidden 2xl:inline font-mono text-[10px] uppercase tracking-[0.18em] text-[#9C7032]">
               EST. 1966 · JODHPUR
             </span>
@@ -230,7 +234,7 @@ export default function App() {
           </nav>
 
           {/* Right: Install App, Share, Contents & Print */}
-          <div className="flex items-center gap-2 whitespace-nowrap">
+          <div className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0">
             <PWAInstallButton />
 
             <button

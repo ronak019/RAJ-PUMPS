@@ -21,6 +21,7 @@ export function SpecimenPlate({
   presentation = 'specimen',
 }: SpecimenPlateProps) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const [zoomed, setZoomed] = useState(false);
 
   const isFullbleed = presentation === 'fullbleed';
@@ -38,6 +39,12 @@ export function SpecimenPlate({
                 : 'studio-pedestal flex items-center justify-center p-6 sm:p-8 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.65)]'
           }`}
         >
+          {!loaded && !failed && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 animate-pulse bg-[#EAE6DC]/55"
+            />
+          )}
           {plateCode && (
             <span
               className={`absolute top-3.5 left-4 z-10 font-mono text-[10px] uppercase tracking-[0.2em] ${
@@ -62,15 +69,19 @@ export function SpecimenPlate({
             <img
               src={src}
               alt={alt}
+              decoding="async"
               referrerPolicy="no-referrer"
+              onLoad={() => setLoaded(true)}
               onError={() => setFailed(true)}
-              className={
+              className={`${
+                loaded ? 'opacity-100' : 'opacity-0'
+              } transition-opacity duration-300 ${
                 isFullbleed
                   ? 'h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]'
                   : isArtwork
                     ? 'h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]'
                     : `${maxImgHeight} w-auto max-w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04] drop-shadow-[0_22px_28px_rgba(20,20,19,0.14)]`
-              }
+              }`}
             />
           ) : (
             <div className="flex flex-col items-center justify-center text-center p-6 border border-dashed border-[#141413]/15 rounded-lg w-full h-full">
